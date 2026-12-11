@@ -1,33 +1,30 @@
 
-/* ============================================================
-   第8回 小課題②：Art Museum 404
-   美術館のデザインとレスポンシブ対応
-   ============================================================ */
-
-
-/* ---- 1. 色と余白の設定：サイト全体で使用する変数 ---- */
+/* ==============================
+   Design Variables
+============================== */
 
 :root {
-    --base: #f5f0e6;
-    --base-sub: #eee6d8;
-    --main: #684b35;
-    --accent: #a47a4e;
-    --text: #514438;
+    --color-background: #f5f0e6;
+    --color-text: #514438;
+    --color-primary: #684b35;
+    --color-secondary: #685744;
+    --color-accent: #76583e;
+    --color-border: #d8cbb8;
+    --color-section: #eee6d8;
+    --color-light: #f5ead5;
+    --color-gold: #d5b77d;
+    --color-black: #050505;
 
-    /* ボタンのホバー効果 */
-    --btn-hover-brightness: 1.08;
-    --transition-fast: 0.2s;
-
-    /* 統一した余白 */
-    --s1: .5rem;
-    --s2: 1rem;
-    --s3: 1.5rem;
-    --s4: 3rem;
-    --s5: 5rem;
+    --space-small: 10px;
+    --space-medium: 20px;
+    --space-large: 40px;
+    --space-section: 75px;
 }
 
 
-/* ---- 2. 基本設定：ページ全体のスタイル ---- */
+/* ==============================
+   Basic Settings
+============================== */
 
 * {
     margin: 0;
@@ -40,68 +37,117 @@ html {
 }
 
 body {
-    background-color: var(--base);
-    color: var(--text);
+    background-color: var(--color-background);
+    color: var(--color-text);
     font-family: "Noto Sans JP", sans-serif;
     line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 
-/* ---- 3. 共通コンテンツの幅と配置 ---- */
+/* ==============================
+   Accessibility
+============================== */
 
-.inner {
-    width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
+/* Skip Link */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    z-index: 10000;
+
+    padding: 12px 18px;
+
+    background: var(--color-primary);
+    color: var(--color-light);
+
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 10px;
 }
 
 
-/* ---- 4. ヘッダー：ロゴとナビゲーション ---- */
+/* Keyboard Focus */
+
+a:focus-visible {
+    outline: 3px solid #8a571e;
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+
+/* ==============================
+   Header
+============================== */
 
 .header {
     width: 100%;
     padding: 22px 8%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #d8cbb8;
+
+    border-bottom: 1px solid var(--color-border);
 }
 
-/* サイトのロゴ */
 .logo {
     font-family: "Cormorant Garamond", serif;
     font-size: 28px;
     font-style: italic;
     font-weight: 600;
-}
 
-.logo a {
-    color: var(--main);
+    color: var(--color-primary);
     text-decoration: none;
+
+    white-space: nowrap;
 }
 
-/* ナビゲーションメニュー */
-.header nav ul {
-    list-style: none;
+
+/* Navigation */
+
+.header nav {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
-    gap: 30px;
+    gap: 15px 22px;
 }
 
 .header nav a {
-    color: #685744;
+    color: var(--color-secondary);
     text-decoration: none;
     font-size: 13px;
     transition: color 0.3s;
 }
 
 .header nav a:hover {
-    color: var(--accent);
-    text-decoration: underline;
+    color: #a47a4e;
 }
 
 
-/* ---- 5. 最初の画面：メインビジュアル ---- */
+/* Current Page */
+
+.header nav a[aria-current="page"] {
+    color: var(--color-primary);
+    font-weight: 700;
+
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+
+/* ==============================
+   Hero
+============================== */
 
 .hero {
     text-align: center;
@@ -111,7 +157,7 @@ body {
 .hero-subtitle {
     font-size: 11px;
     letter-spacing: 4px;
-    color: #a18465;
+    color: #806344;
     margin-bottom: 15px;
 }
 
@@ -119,59 +165,52 @@ body {
     font-family: "Cormorant Garamond", serif;
     font-style: italic;
     font-weight: 500;
+
     font-size: clamp(42px, 6vw, 68px);
-    color: var(--main);
+
+    color: var(--color-primary);
     line-height: 1.2;
 }
 
 .hero-description {
     margin-top: 18px;
+
     font-family: "Noto Serif JP", serif;
     font-size: 15px;
     letter-spacing: 2px;
 }
 
-/* ボタンの基本デザイン */
-.btn {
-    display: inline-block;
-    margin-top: 20px;
-    background-color: var(--main);
-    color: var(--base);
-    font-weight: 700;
-    padding: .8rem 1.6rem;
-    border: 1px solid #b18a5c;
-    border-radius: 4px;
-    text-decoration: none;
 
-    /* ホバー時の変化を0.2秒で滑らかにする */
-    transition: filter var(--transition-fast) ease;
-}
-
-/* ボタンにマウスを合わせたときの効果 */
-.btn:hover {
-    filter: brightness(var(--btn-hover-brightness));
-}
-
-
-/* ---- 6. 美術館の入口 ---- */
+/* ==============================
+   Museum Entrance
+============================== */
 
 .entrance {
     text-align: center;
     padding: 35px 7% 85px;
 }
 
+
+/* Museum Sign */
+
 .museum-sign {
     display: inline-block;
-    background: var(--main);
-    color: #f5ead5;
+
+    background: var(--color-primary);
+    color: var(--color-light);
+
     padding: 13px 35px;
-    border: 3px double #d5b77d;
+
+    border: 3px double var(--color-gold);
+
     margin-bottom: 55px;
+
     box-shadow: 0 5px 12px rgba(70, 45, 25, 0.15);
 }
 
 .museum-sign span {
     display: block;
+
     font-family: "Cormorant Garamond", serif;
     font-size: 12px;
     letter-spacing: 3px;
@@ -190,41 +229,62 @@ body {
 }
 
 
-/* ---- 7. 4つの扉：グリッド配置 ---- */
+/* ==============================
+   Four Doors Layout
+============================== */
 
 .doors {
     display: grid;
+
     grid-template-columns: repeat(4, minmax(0, 1fr));
+
     gap: 30px;
+
     max-width: 1100px;
     margin: 0 auto;
+
     perspective: 1200px;
 }
 
 .door-area {
+    position: relative;
+
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
 
-/* ---- 8. 各展示室の案内板 ---- */
+/* ==============================
+   Room Signs
+============================== */
 
 .room-sign {
     width: 100%;
     max-width: 190px;
+
     padding: 10px 5px;
     margin-bottom: 15px;
-    background: linear-gradient(135deg, #76583e, #4e3829);
-    color: #f5ead5;
+
+    background: linear-gradient(
+        135deg,
+        #76583e,
+        #4e3829
+    );
+
+    color: var(--color-light);
+
     border: 3px double #c9a96d;
+
     box-shadow: 0 4px 8px rgba(50, 35, 20, 0.15);
 }
 
 .room-sign span {
     display: block;
+
     font-family: "Cormorant Garamond", serif;
     font-size: 13px;
+
     color: #dfc28d;
     letter-spacing: 2px;
 }
@@ -237,11 +297,44 @@ body {
 }
 
 
-/* ---- 9. 木製の扉：基本デザイン ---- */
+/* ==============================
+   Darkness Behind the Doors
+============================== */
+
+.door-darkness {
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 190px;
+    height: 340px;
+
+    background: var(--color-black);
+
+    border-radius: 85px 85px 0 0;
+
+    box-shadow:
+        inset 0 0 35px rgba(0, 0, 0, 0.9);
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+/* ==============================
+   Wooden Doors
+============================== */
 
 .door {
     position: relative;
+
     display: block;
+
     width: 100%;
     max-width: 190px;
     height: 340px;
@@ -256,6 +349,7 @@ body {
     );
 
     border: 7px solid #503723;
+
     border-radius: 85px 85px 0 0;
 
     box-shadow:
@@ -268,71 +362,104 @@ body {
 
     transform-origin: left center;
     transform-style: preserve-3d;
+
     transition: transform 0.75s ease-in-out;
 
     cursor: pointer;
+
     z-index: 2;
 }
 
-/* 扉の外側の装飾 */
+
+/* Door Outer Panel */
+
 .door::before {
     content: "";
+
     position: absolute;
+
     top: 15px;
     left: 12px;
     right: 12px;
     bottom: 15px;
+
     border: 2px solid #b28b5e;
+
     border-radius: 70px 70px 0 0;
+
     pointer-events: none;
 }
 
-/* 扉の内側の装飾 */
+
+/* Door Inner Panel */
+
 .door::after {
     content: "";
+
     position: absolute;
+
     top: 65px;
     left: 22px;
     right: 22px;
     bottom: 35px;
+
     border: 3px double #bd9666;
+
     border-radius: 55px 55px 0 0;
+
     box-shadow: inset 0 0 12px rgba(30, 15, 5, 0.2);
+
     pointer-events: none;
 }
 
 
-/* ---- 10. 扉の装飾と取っ手 ---- */
+/* ==============================
+   Door Decoration
+============================== */
 
 .door-decoration {
     position: absolute;
+
     top: 95px;
     left: 50%;
+
     transform: translateX(-50%);
+
     font-size: 30px;
     color: #e5c78c;
-    z-index: 1;
+
+    z-index: 3;
 }
 
 .door-number {
     position: absolute;
+
     bottom: 55px;
     left: 50%;
+
     transform: translateX(-50%);
+
     font-family: "Cormorant Garamond", serif;
     font-size: 25px;
     letter-spacing: 3px;
+
     color: #e7c995;
-    z-index: 1;
+
+    z-index: 3;
 }
 
-/* 金色のドアノブ */
+
+/* Golden Door Handle */
+
 .door-handle {
     position: absolute;
+
     top: 52%;
     right: 17px;
+
     width: 13px;
     height: 13px;
+
     border-radius: 50%;
 
     background: radial-gradient(
@@ -343,90 +470,91 @@ body {
     );
 
     border: 1px solid #e5c27a;
+
     box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3);
-    z-index: 3;
+
+    z-index: 4;
 }
 
 
-/* ---- 11. 扉が開くアニメーション ---- */
+/* ==============================
+   Door Opening Animation
+============================== */
 
 .door.opening {
     transform: perspective(900px) rotateY(-75deg);
-    box-shadow: 12px 5px 18px rgba(0, 0, 0, 0.25);
+
+    box-shadow:
+        12px 5px 18px rgba(0, 0, 0, 0.25);
 }
 
 
-/* ---- 12. 入口の説明文 ---- */
+/* ==============================
+   Black Screen Transition
+============================== */
+
+.page-transition {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    background: #000;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+}
+
+
+/* 화면이 검게 변하는 상태 */
+
+body.page-leaving .page-transition {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==============================
+   Entrance Caption
+============================== */
 
 .entrance-caption {
     margin-top: 35px;
+
     font-family: "Noto Serif JP", serif;
     font-size: 14px;
     letter-spacing: 2px;
-    color: #8a735b;
+
+    color: #725b43;
 }
 
 
-/* ---- 13. 展示エリア：Features ---- */
-
-.features {
-    padding: 75px 8%;
-    text-align: center;
-    background-color: var(--base);
-}
-
-.features h2 {
-    font-family: "Noto Serif JP", serif;
-    font-size: 25px;
-    font-weight: 500;
-    color: var(--main);
-    margin-bottom: 30px;
-}
-
-/* カードを3列のグリッドで配置する */
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s3);
-    max-width: 960px;
-    margin: 0 auto;
-}
-
-/* カードの背景、枠線、内側の余白 */
-.card {
-    background-color: var(--base-sub);
-    border: 1px solid #d8cbb8;
-    border-radius: 6px;
-    padding: var(--s3);
-    text-align: left;
-}
-
-.card h3 {
-    color: var(--main);
-    font-family: "Noto Serif JP", serif;
-    font-size: 16px;
-    margin-bottom: var(--s1);
-}
-
-.card p {
-    font-size: 13px;
-    line-height: 2;
-}
-
-
-/* ---- 14. 美術館について：About ---- */
+/* ==============================
+   About Section
+============================== */
 
 .about {
     padding: 75px 20px;
+
     text-align: center;
-    background-color: var(--base-sub);
+
+    background-color: var(--color-section);
 }
 
 .section-subtitle {
     font-family: "Cormorant Garamond", serif;
     font-size: 13px;
     letter-spacing: 3px;
-    color: #a18465;
+
+    color: #806344;
+
     margin-bottom: 10px;
 }
 
@@ -435,17 +563,21 @@ body {
     font-family: "Noto Serif JP", serif;
     font-size: 25px;
     font-weight: 500;
+
     margin-bottom: 25px;
 }
 
 .about p:not(.section-subtitle) {
     font-size: 14px;
     line-height: 2.2;
+
     margin-bottom: 12px;
 }
 
 
-/* ---- 15. ご利用案内：Information ---- */
+/* ==============================
+   Information Section
+============================== */
 
 .information {
     padding: 75px 20px;
@@ -454,8 +586,11 @@ body {
 
 .information-content {
     display: inline-block;
+
     text-align: left;
+
     padding: 20px 35px;
+
     border-top: 1px solid #cbb99e;
     border-bottom: 1px solid #cbb99e;
 }
@@ -466,28 +601,62 @@ body {
 }
 
 
-/* ---- 16. フッター：著作権表示 ---- */
+/* ==============================
+   Footer
+============================== */
 
 .footer {
     padding: 25px;
+
     text-align: center;
-    background-color: var(--main);
-    color: #f5ead5;
+
+    background-color: var(--color-primary);
+    color: var(--color-light);
+
     font-family: "Cormorant Garamond", serif;
     font-size: 14px;
     letter-spacing: 2px;
 }
 
+.footer a {
+    display: inline-block;
 
-/* ---- 17. キーボード操作：フォーカス表示 ---- */
+    margin-top: 8px;
 
-a:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 4px;
+    color: var(--color-light);
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 12px;
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 
-/* ---- 18. タブレット対応：画面幅768px以下 ---- */
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 900px) {
+
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .doors {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 35px 20px;
+
+        max-width: 500px;
+    }
+
+}
+
+
+/* ==============================
+   Tablet and Mobile
+============================== */
 
 @media (max-width: 768px) {
 
@@ -495,17 +664,15 @@ a:focus-visible {
         padding: 18px 5%;
     }
 
-    .header nav ul {
-        gap: 15px;
-    }
-
-    .doors {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 35px 20px;
-        max-width: 500px;
+    .header nav {
+        gap: 12px 15px;
     }
 
     .door {
+        height: 300px;
+    }
+
+    .door-darkness {
         height: 300px;
     }
 
@@ -513,32 +680,37 @@ a:focus-visible {
         max-width: 190px;
     }
 
-    .cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 
-/* ---- 19. スマートフォン対応：画面幅480px以下 ---- */
+/* ==============================
+   Small Mobile
+============================== */
 
 @media (max-width: 480px) {
 
     .header {
+        width: 100%;
+
         flex-direction: column;
         gap: 10px;
+
+        padding: 18px 12px;
     }
 
     .logo {
         font-size: 25px;
     }
 
-    .header nav ul {
+    .header nav {
+        width: 100%;
+
         justify-content: center;
-        gap: 15px;
+        gap: 10px 13px;
     }
 
     .header nav a {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .hero {
@@ -551,10 +723,19 @@ a:focus-visible {
     }
 
     .doors {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
         gap: 25px 12px;
+
+        width: 100%;
     }
 
     .door {
+        width: 100%;
+        height: 250px;
+    }
+
+    .door-darkness {
         height: 250px;
     }
 
@@ -570,25 +751,30 @@ a:focus-visible {
         bottom: 40px;
     }
 
-    /* カードを1列に変更する */
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .features {
-        padding: 55px 6%;
-    }
-
     .about,
     .information {
-        padding: 55px 20px;
+        padding: 55px 18px;
     }
 
-    .information-content {
-        padding: 20px;
+}
+
+
+/* ==============================
+   Reduce Motion
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
     }
 
-    .footer {
-        font-size: 12px;
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
+
 }

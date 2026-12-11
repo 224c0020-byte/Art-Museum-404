@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Art Museum 404</title>
+
+    <title>Art Museum 404｜トップページ</title>
+    <meta name="description" content="Art Museum 404へようこそ。名画、子どものアート、アートポスター、デジタルアートなど、さまざまなアートの世界を楽しめるオンライン美術館です。">
 
     <link rel="stylesheet" href="style.css">
 
@@ -13,26 +15,35 @@
 
 <body>
 
+    <!-- Skip Link -->
+    <a class="skip-link" href="#main">本文へ移動</a>
+
     <!-- Header -->
     <header class="header">
-        <div class="logo">
-            <a href="index.html">Art Museum 404</a>
-        </div>
 
-        <nav>
-            <ul>
-                <li><a href="#features">展示エリア</a></li>
-                <li><a href="#about">美術館について</a></li>
-                <li><a href="#access">ご利用案内</a></li>
-            </ul>
+        <a class="logo" href="index.html">
+            Art Museum 404
+        </a>
+
+        <nav class="main-nav" aria-label="メインメニュー">
+            <a href="index.html" aria-current="page">トップ</a>
+            <a href="masterpieces.html">名画の世界</a>
+            <a href="children.html">子どものアート</a>
+            <a href="posters.html">アートポスター</a>
+            <a href="digital.html">デジタルアート</a>
+            <a href="contact.html">お問い合わせ</a>
         </nav>
+
     </header>
 
-    <main>
+    <main id="main">
 
         <!-- Hero -->
         <section class="hero">
-            <p class="hero-subtitle">WELCOME TO OUR MUSEUM</p>
+
+            <p class="hero-subtitle">
+                WELCOME TO OUR MUSEUM
+            </p>
 
             <h1>Art Museum 404</h1>
 
@@ -40,79 +51,137 @@
                 まだ知らないアートの世界へ。
             </p>
 
-            <a href="#features" class="btn">
-                アートの世界を探す
-            </a>
         </section>
 
-        <!-- Museum Entrance -->
-        <section class="entrance" id="features">
 
+        <!-- Museum Entrance -->
+        <section class="entrance" aria-label="美術館の展示室">
+
+            <!-- Museum Sign -->
             <div class="museum-sign">
+
                 <span>ART MUSEUM</span>
+
                 <h2>美術館</h2>
+
                 <small>EST. 2026</small>
+
             </div>
 
+
+            <!-- Four Doors -->
             <div class="doors">
+
 
                 <!-- Door 1 -->
                 <div class="door-area">
+
                     <div class="room-sign">
                         <span>01</span>
                         <h3>名画の世界</h3>
                     </div>
 
-                    <a href="masterpieces.html" class="door">
-                        <div class="door-decoration">✦</div>
+                    <div class="door-darkness" aria-hidden="true"></div>
+
+                    <a href="masterpieces.html"
+                       class="door"
+                       aria-label="名画の世界へ入る">
+
+                        <div class="door-decoration" aria-hidden="true">
+                            ✦
+                        </div>
+
                         <span class="door-number">01</span>
+
                         <div class="door-handle"></div>
+
                     </a>
+
                 </div>
+
 
                 <!-- Door 2 -->
                 <div class="door-area">
+
                     <div class="room-sign">
                         <span>02</span>
                         <h3>子どものアート</h3>
                     </div>
 
-                    <a href="children.html" class="door">
-                        <div class="door-decoration">✦</div>
+                    <div class="door-darkness" aria-hidden="true"></div>
+
+                    <a href="children.html"
+                       class="door"
+                       aria-label="子どものアートへ入る">
+
+                        <div class="door-decoration" aria-hidden="true">
+                            ✦
+                        </div>
+
                         <span class="door-number">02</span>
+
                         <div class="door-handle"></div>
+
                     </a>
+
                 </div>
+
 
                 <!-- Door 3 -->
                 <div class="door-area">
+
                     <div class="room-sign">
                         <span>03</span>
                         <h3>アートポスター</h3>
                     </div>
 
-                    <a href="posters.html" class="door">
-                        <div class="door-decoration">✦</div>
+                    <div class="door-darkness" aria-hidden="true"></div>
+
+                    <a href="posters.html"
+                       class="door"
+                       aria-label="アートポスターへ入る">
+
+                        <div class="door-decoration" aria-hidden="true">
+                            ✦
+                        </div>
+
                         <span class="door-number">03</span>
+
                         <div class="door-handle"></div>
+
                     </a>
+
                 </div>
+
 
                 <!-- Door 4 -->
                 <div class="door-area">
+
                     <div class="room-sign">
                         <span>04</span>
                         <h3>デジタルアート</h3>
                     </div>
 
-                    <a href="digital.html" class="door">
-                        <div class="door-decoration">✦</div>
+                    <div class="door-darkness" aria-hidden="true"></div>
+
+                    <a href="digital.html"
+                       class="door"
+                       aria-label="デジタルアートへ入る">
+
+                        <div class="door-decoration" aria-hidden="true">
+                            ✦
+                        </div>
+
                         <span class="door-number">04</span>
+
                         <div class="door-handle"></div>
+
                     </a>
+
                 </div>
 
             </div>
+
 
             <p class="entrance-caption">
                 お好きな扉を選んで、アートの世界へ
@@ -120,48 +189,14 @@
 
         </section>
 
-        <!-- Features -->
-        <section class="features">
-            <div class="inner">
-
-                <p class="section-subtitle">OUR COLLECTION</p>
-                <h2>展示エリアのご紹介</h2>
-
-                <div class="cards">
-
-                    <article class="card">
-                        <h3>01 名画の世界</h3>
-                        <p>
-                            世界中で愛されている名画や、
-                            歴史に残る芸術作品を紹介します。
-                        </p>
-                    </article>
-
-                    <article class="card">
-                        <h3>02 子どものアート</h3>
-                        <p>
-                            子どもたちの自由な発想から生まれる、
-                            個性豊かなアートを楽しめます。
-                        </p>
-                    </article>
-
-                    <article class="card">
-                        <h3>03・04 さまざまな表現</h3>
-                        <p>
-                            アートポスターやデジタルアートなど、
-                            現代の多彩な表現に出会えます。
-                        </p>
-                    </article>
-
-                </div>
-
-            </div>
-        </section>
 
         <!-- About -->
         <section class="about" id="about">
 
-            <p class="section-subtitle">ABOUT OUR MUSEUM</p>
+            <p class="section-subtitle">
+                ABOUT OUR MUSEUM
+            </p>
+
             <h2>美術館について</h2>
 
             <p>
@@ -177,60 +212,118 @@
 
         </section>
 
+
         <!-- Information -->
         <section class="information" id="access">
 
-            <p class="section-subtitle">INFORMATION</p>
+            <p class="section-subtitle">
+                INFORMATION
+            </p>
+
             <h2>ご利用案内</h2>
 
             <div class="information-content">
-                <p>開館時間：10:00 ～ 18:00</p>
-                <p>休館日：月曜日</p>
-                <p>入館料：無料</p>
-            </div>
 
-            <a href="#features" class="btn">
-                展示エリアを見る
-            </a>
+                <p>開館時間：10:00 ～ 18:00</p>
+
+                <p>休館日：月曜日</p>
+
+                <p>入館料：無料</p>
+
+            </div>
 
         </section>
 
     </main>
 
+
     <!-- Footer -->
     <footer class="footer">
-        <div class="inner">
-            <p>© 2026 Art Museum 404. All Rights Reserved.</p>
-        </div>
+
+        <p>© 2026 Art Museum 404</p>
+
+        <a href="contact.html">お問い合わせ</a>
+
     </footer>
+
+
+    <!-- Black Screen Transition -->
+    <div class="page-transition" aria-hidden="true"></div>
+
 
     <!-- Door Opening Animation -->
     <script>
+
         const doors = document.querySelectorAll(".door");
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        let isLeaving = false;
+
 
         doors.forEach((door) => {
 
             door.addEventListener("click", function(event) {
 
-                event.preventDefault();
-
-                if (door.classList.contains("opening")) {
+                // 이동 중 중복 클릭 방지
+                if (isLeaving) {
+                    event.preventDefault();
                     return;
                 }
 
+                // 움직임 줄이기 설정이면 애니메이션 없이 이동
+                if (reduceMotion) {
+                    return;
+                }
+
+                event.preventDefault();
+
+                isLeaving = true;
+
                 const target = door.getAttribute("href");
 
-                // ドアを開く
+
+                // 1. 문 열기
                 door.classList.add("opening");
 
-                // アニメーション終了後に移動
+
+                // 2. 검은 공간으로 들어가는 연출
                 setTimeout(() => {
+
+                    document.body.classList.add("page-leaving");
+
+                }, 350);
+
+
+                // 3. 검은 화면 후 페이지 이동
+                setTimeout(() => {
+
                     window.location.href = target;
-                }, 750);
+
+                }, 950);
 
             });
 
         });
+
+
+        // 뒤로 가기로 돌아오면 문을 다시 닫기
+        window.addEventListener("pageshow", () => {
+
+            isLeaving = false;
+
+            doors.forEach((door) => {
+
+                door.classList.remove("opening");
+
+            });
+
+            document.body.classList.remove("page-leaving");
+
+        });
+
     </script>
 
 </body>

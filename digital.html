@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>デジタルアート｜Art Museum 404</title>
+    <meta name="description" content="Art Museum 404の第4展示室。暗い空間に、光る額縁とネオンカラーのデジタル作品が浮かぶ未来的な展示室です。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="rooms.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body class="room">
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <header class="header">
+        <a class="logo" href="index.html">Art Museum 404</a>
+        <nav class="main-nav" aria-label="メインメニュー">
+            <a href="index.html">トップ</a>
+            <a href="masterpieces.html">名画の世界</a>
+            <a href="children.html">子どものアート</a>
+            <a href="posters.html">アートポスター</a>
+            <a href="digital.html" aria-current="page">デジタルアート</a>
+            <a href="contact.html">お問い合わせ</a>
+        </nav>
+    </header>
+    <nav aria-label="パンくずリスト" class="breadcrumb"><ol>
+        <li><a href="index.html">トップ</a></li>
+        <li aria-current="page">デジタルアート</li>
+    </ol></nav>
+    <main id="main" class="room-main room-digital">
+        <section class="room-hero">
+            <p class="eyebrow">ROOM 04</p>
+            <h1>デジタルアート</h1>
+            <p>暗い空間に、光る作品が浮かんでいます。動きが苦手な方は、端末の「動きを減らす」設定で止められます。</p>
+            <a class="back-top" href="index.html">TOPへ戻る</a>
+        </section>
+        <div class="gallery">
+            <figure>
+                <button class="zoomable" type="button" aria-label="オーロラを拡大する"><div class="neon" style="--n:#00f5d4"><div class="art a-aurora" role="img" aria-label="色が流れ続けるグラデーション"></div></div></button>
+                <figcaption class="plaque"><strong>オーロラ</strong><br>Art Museum 404 制作（コード）</figcaption>
+            </figure>
+            <figure>
+                <button class="zoomable" type="button" aria-label="パルスを拡大する"><div class="neon" style="--n:#00e5ff"><div class="art a-pulse" role="img" aria-label="広がる光の輪"></div></div></button>
+                <figcaption class="plaque"><strong>パルス</strong><br>Art Museum 404 制作（コード）</figcaption>
+            </figure>
+            <figure>
+                <button class="zoomable" type="button" aria-label="グリッド・ロードを拡大する"><div class="neon" style="--n:#ff2e97"><div class="art a-grid" role="img" aria-label="奥へ進む格子の道"></div></div></button>
+                <figcaption class="plaque"><strong>グリッド・ロード</strong><br>Art Museum 404 制作（コード）</figcaption>
+            </figure>
+            <figure>
+                <button class="zoomable" type="button" aria-label="オービットを拡大する"><div class="neon" style="--n:#ffd23f"><div class="art a-orbit" role="img" aria-label="回り続ける光の輪"></div></div></button>
+                <figcaption class="plaque"><strong>オービット</strong><br>Art Museum 404 制作（コード）</figcaption>
+            </figure>
+        </div>
+        <p class="room-hero" style="font-size:12px;padding-top:50px">作品はすべて、CSSで作ったオリジナルです。</p>
+        <section class="next-room" aria-label="次の展示室">
+            <p>次の展示室へ</p>
+            <div class="door-area">
+                <div class="room-sign"><span>01</span><h3>名画の世界</h3></div>
+                <div class="door-darkness" aria-hidden="true"></div>
+                <a href="masterpieces.html" class="door" aria-label="名画の世界へ入る">
+                    <div class="door-decoration" aria-hidden="true">✦</div>
+                    <span class="door-number">01</span>
+                    <div class="door-handle"></div>
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <p>© 2026 Art Museum 404</p>
+        <a href="index.html">TOPへ戻る</a>
+        <br><a href="contact.html">お問い合わせ</a>
+    </footer>
+    <dialog id="viewer" aria-label="作品の拡大表示"><div id="viewer-body"></div><p id="viewer-cap"></p><button id="viewer-close" type="button">閉じる</button></dialog>
+    <div class="page-transition" aria-hidden="true"></div>
+    <script src="script.js"></script>
+</body>
+</html>
