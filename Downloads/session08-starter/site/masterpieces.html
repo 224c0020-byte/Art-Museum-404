@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>名画の世界｜Art Museum 404</title>
+    <meta name="description" content="Art Museum 404の第1展示室。著作権の保護期間が終わった（パブリックドメインの）名画を、額縁と一緒に鑑賞できます。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="rooms.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body class="room">
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <header class="header">
+        <a class="logo" href="index.html">Art Museum 404</a>
+        <nav class="main-nav" aria-label="メインメニュー">
+            <a href="index.html">トップ</a>
+            <a href="masterpieces.html" aria-current="page">名画の世界</a>
+            <a href="children.html">子どものアート</a>
+            <a href="posters.html">アートポスター</a>
+            <a href="digital.html">デジタルアート</a>
+            <a href="contact.html">お問い合わせ</a>
+        </nav>
+    </header>
+    <nav aria-label="パンくずリスト" class="breadcrumb"><ol>
+        <li><a href="index.html">トップ</a></li>
+        <li aria-current="page">名画の世界</li>
+    </ol></nav>
+    <main id="main" class="room-main room-masterpieces">
+        <section class="room-hero">
+            <p class="eyebrow">ROOM 01</p>
+            <h1>名画の世界</h1>
+            <p>時を超えて愛される名画を、静かな展示室で。作品をクリックすると大きく見られます。</p>
+            <a class="back-top" href="index.html">TOPへ戻る</a>
+        </section>
+        <div class="gallery">
+            <figure>
+                <button class="zoomable" type="button" aria-label="モナ・リザを拡大する"><div class="frame"><img src="images/mona-lisa.jpg" alt="レオナルド・ダ・ヴィンチ作『モナ・リザ』" width="536" height="800" loading="lazy"></div></button>
+                <figcaption class="plaque"><strong>モナ・リザ</strong><br>レオナルド・ダ・ヴィンチ　1503–1506頃</figcaption>
+            </figure>
+            <figure>
+                <button class="zoomable" type="button" aria-label="星月夜を拡大する"><div class="frame"><img src="images/starry-night.jpg" alt="ゴッホ作『星月夜』。渦を巻く夜空と糸杉" width="800" height="634" loading="lazy"></div></button>
+                <figcaption class="plaque"><strong>星月夜</strong><br>フィンセント・ファン・ゴッホ　1889</figcaption>
+            </figure>
+            <figure>
+                <button class="zoomable" type="button" aria-label="神奈川沖浪裏を拡大する"><div class="frame"><img src="images/great-wave.jpg" alt="北斎作『神奈川沖浪裏』。大波と富士山" width="800" height="540" loading="lazy"></div></button>
+                <figcaption class="plaque"><strong>神奈川沖浪裏</strong><br>葛飾北斎　1831頃</figcaption>
+            </figure>
+            <figure>
+                <button class="zoomable" type="button" aria-label="真珠の耳飾りの少女を拡大する"><div class="frame"><img src="images/girl-pearl-earring.jpg" alt="フェルメール作『真珠の耳飾りの少女』" width="700" height="800" loading="lazy"></div></button>
+                <figcaption class="plaque"><strong>真珠の耳飾りの少女</strong><br>ヨハネス・フェルメール　1665頃</figcaption>
+            </figure>
+            <figure>
+                <button class="zoomable" type="button" aria-label="叫びを拡大する"><div class="frame"><img src="images/the-scream.jpg" alt="ムンク作『叫び』。赤い空の橋の上の人物" width="646" height="800" loading="lazy"></div></button>
+                <figcaption class="plaque"><strong>叫び</strong><br>エドヴァルド・ムンク　1893</figcaption>
+            </figure>
+            <figure>
+                <button class="zoomable" type="button" aria-label="睡蓮を拡大する"><div class="frame"><img src="images/water-lilies.jpg" alt="モネ作『睡蓮』。池に浮かぶ睡蓮" width="764" height="800" loading="lazy"></div></button>
+                <figcaption class="plaque"><strong>睡蓮</strong><br>クロード・モネ　1906</figcaption>
+            </figure>
+        </div>
+        <p class="room-hero" style="font-size:12px;padding-top:50px">画像：Wikimedia Commons（パブリックドメイン）より。各作品の作者は没後70年以上が経過しています。</p>
+        <section class="next-room" aria-label="次の展示室">
+            <p>次の展示室へ</p>
+            <div class="door-area">
+                <div class="room-sign"><span>02</span><h3>子どものアート</h3></div>
+                <div class="door-darkness" aria-hidden="true"></div>
+                <a href="children.html" class="door" aria-label="子どものアートへ入る">
+                    <div class="door-decoration" aria-hidden="true">✦</div>
+                    <span class="door-number">02</span>
+                    <div class="door-handle"></div>
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <p>© 2026 Art Museum 404</p>
+        <a href="index.html">TOPへ戻る</a>
+        <br><a href="contact.html">お問い合わせ</a>
+    </footer>
+    <dialog id="viewer" aria-label="作品の拡大表示"><div id="viewer-body"></div><p id="viewer-cap"></p><button id="viewer-close" type="button">閉じる</button></dialog>
+    <div class="page-transition" aria-hidden="true"></div>
+    <script src="script.js"></script>
+</body>
+</html>

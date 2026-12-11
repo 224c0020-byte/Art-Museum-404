@@ -1,0 +1,98 @@
+/* rooms.css — 展示室ページ用の追加スタイル（style.css の後に読み込む） */
+.room .header,.room .footer{position:relative;z-index:5}
+.room .header{background:var(--color-background)}
+.breadcrumb{background:var(--color-section)}
+.breadcrumb ol{display:flex;flex-wrap:wrap;gap:.25rem;list-style:none;padding:8px 8%;font-size:.85rem}
+.breadcrumb li+li::before{content:"＞";margin-right:.25rem}
+.breadcrumb a{color:var(--color-primary)}
+.room-main{padding-bottom:70px;overflow:hidden}
+.room-hero{text-align:center;padding:50px 20px 40px}
+.room-hero .eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;letter-spacing:3px}
+.room-hero h1{font-family:"Noto Serif JP",serif;font-weight:600;font-size:clamp(28px,5vw,44px);margin:6px 0 12px}
+.room-hero p{font-size:14px;max-width:34em;margin:0 auto 14px}
+.back-top{display:inline-block;padding:6px 18px;border:1px solid currentColor;border-radius:30px;color:inherit;text-decoration:none;font-size:13px}
+.room-main a:focus-visible,.room-main button:focus-visible,dialog button:focus-visible{outline:3px solid #ffd23f;outline-offset:4px;box-shadow:0 0 0 7px #000}
+.zoomable{display:block;width:100%;background:none;border:0;padding:0;cursor:zoom-in;color:inherit;font:inherit}
+.plaque{margin:12px auto 0;padding:6px 12px;width:fit-content;max-width:90%;background:#f5ead5;color:#3a2a20;border:1px solid var(--color-gold);font-size:12px;line-height:1.5;text-align:center}
+.plaque strong{display:block;font-family:"Noto Serif JP",serif;font-size:13px}
+.gallery{display:grid;gap:55px 40px;max-width:1000px;margin:0 auto;padding:0 6%}
+.gallery figure{margin:0}
+
+/* 入場フェード（扉の向こうから来た感じ） */
+body.room:not(.page-leaving) .page-transition{animation:roomIn .9s ease forwards}
+@keyframes roomIn{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+
+/* 01 名画 */
+.room-masterpieces{background:#4a2f2a;color:#f5ead5;background-image:linear-gradient(#4a2f2a 85%,#2a1a14)}
+.room-masterpieces .gallery{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:start}
+.room-masterpieces .frame{padding:14px;background:linear-gradient(135deg,#e6c887,#8a6a30);box-shadow:0 14px 26px rgba(0,0,0,.5)}
+.room-masterpieces .frame img{display:block;width:100%;height:auto;border:9px solid #f5f0e6;background:#d8cbb8}
+@media(min-width:760px){
+ .room-masterpieces .gallery figure:nth-child(3n+1){transform:perspective(900px) rotateY(9deg)}
+ .room-masterpieces .gallery figure:nth-child(3n){transform:perspective(900px) rotateY(-9deg)}
+}
+
+/* 02 子どもアート */
+.room-children{background:#fff3c4;color:#514438;background-image:radial-gradient(#ffd96a 2px,transparent 2px);background-size:28px 28px}
+.room-children .gallery{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;max-width:1100px}
+.room-children figure{width:min(var(--w),100%);transform:rotate(var(--rot,0deg))}
+.room-children .board{padding:34px;background:var(--c);border-radius:var(--r);box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.room-children svg{display:block;width:100%;height:auto}
+.room-children .plaque{background:#fff;border:2px dashed #e08a5c}
+
+/* 03 ポスター */
+.room-posters{background:#2a3340;color:#f5ead5;background-image:radial-gradient(ellipse at 50% 0,#56657a,#2a3340 65%)}
+.room-posters .gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:50px 60px;max-width:1100px}
+.room-posters .easel{width:min(var(--w),100%);position:relative}
+.poster{aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px 0;text-align:center;color:#fff;box-shadow:0 12px 24px rgba(0,0,0,.5);overflow:hidden;background:var(--bg)}
+.poster b{font-family:"Noto Serif JP",serif;font-size:clamp(18px,3.2vw,26px);line-height:1.3;text-shadow:0 2px 6px #000}
+.poster small{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;text-shadow:0 1px 4px #000}
+.poster-info{margin:0 -14px;padding:8px;background:rgba(0,0,0,.65);font-size:11px}
+.ledge{height:12px;width:108%;margin-left:-4%;background:#8a6a40;border-radius:2px}
+.legs{position:relative;height:60px}
+.legs::before,.legs::after{content:"";position:absolute;top:0;width:9px;height:70px;background:#6b4f2c}
+.legs::before{left:30%;transform:rotate(14deg)}
+.legs::after{right:30%;transform:rotate(-14deg)}
+.room-posters .plaque{margin-top:6px}
+
+/* 04 デジタル */
+.room-digital{background:#05050f;color:#d8f6ff}
+.room-digital .gallery{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:60px 45px}
+.neon{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000;border:2px solid var(--n);box-shadow:0 0 14px var(--n),inset 0 0 14px var(--n);animation:float 6s ease-in-out infinite}
+.room-digital figure:nth-child(even) .neon{animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.room-digital .plaque{background:#0d0d25;color:#d8f6ff;border:1px solid var(--n)}
+.art{position:absolute;inset:0}
+.a-aurora{background:linear-gradient(120deg,#00f5d4,#7b2ff7,#ff2e97,#00f5d4);background-size:300% 300%;animation:shift 8s linear infinite}
+@keyframes shift{to{background-position:300% 0}}
+.a-pulse{background:repeating-radial-gradient(circle at 50% 50%,#0ff 0 3px,transparent 3px 26px);animation:pulse 3s linear infinite}
+@keyframes pulse{to{transform:scale(1.6);opacity:.2}}
+.a-grid{background:linear-gradient(#ff2e97 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,#ff2e97 1px,transparent 1px) 0 0/22px 100%,linear-gradient(#1a0033,#000);animation:grid 2s linear infinite}
+@keyframes grid{to{background-position:0 22px,22px 0,0 0}}
+.a-orbit{background:conic-gradient(#f0f,#0ff,#ff0,#f0f);-webkit-mask:radial-gradient(circle,transparent 30%,#000 31% 55%,transparent 56%);mask:radial-gradient(circle,transparent 30%,#000 31% 55%,transparent 56%);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.neon,.art{animation:none!important}}
+
+/* 次の展示室への扉 */
+.next-room{text-align:center;padding:60px 20px 10px}
+.next-room p{margin-bottom:18px;font-family:"Noto Serif JP",serif;font-size:14px}
+.next-room .door-area{max-width:150px;margin:0 auto}
+.next-room .door,.next-room .door-darkness{height:240px;max-width:150px;border-radius:70px 70px 0 0}
+.next-room .door-decoration{top:70px}
+.next-room .door-number{bottom:40px}
+.next-room .door::after{top:55px}
+
+/* 拡大表示 */
+dialog{margin:auto;padding:18px;border:0;border-radius:6px;background:#161616;color:#fff;max-width:92vw;max-height:92vh;overflow:auto;text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+#viewer-body{width:min(80vw,620px);margin:0 auto}
+#viewer-body img,#viewer-body svg,#viewer-body .poster,#viewer-body .neon{width:100%;max-height:70vh;animation:none}
+#viewer-body img{object-fit:contain}
+#viewer-cap{margin:12px 0;font-size:14px}
+#viewer-close{padding:8px 24px;background:var(--color-gold);color:#2a1a14;border:0;border-radius:30px;font:inherit;cursor:pointer}
+
+/* contact */
+.contact-box{max-width:720px;margin:0 auto;padding:0 20px 70px}
+.contact-box h2{font-family:"Noto Serif JP",serif;font-size:20px;margin:28px 0 10px}
+.contact-box p,.contact-box li{font-size:14px;line-height:2}
+.contact-box iframe{width:100%;height:900px;border:1px solid var(--color-border);background:#fff}
