@@ -1,16 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>アートポスター｜Art Museum 404</title>
-    <meta name="description" content="Art Museum 404の第3展示室。1980年代から2020年代まで、各年代を代表する映画をイメージしたオリジナルのポスターを、イーゼルに飾っています。">
+    <meta name="description" content="Art Museum 404の第3展示室。1980年代から2020年代まで、各年代を代表する映画のポスターを、イーゼルに飾っています。">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="rooms.css">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 </head>
+
 <body class="room">
+
     <a class="skip-link" href="#main">本文へ移動</a>
+
     <header class="header">
         <a class="logo" href="index.html">Art Museum 404</a>
         <nav class="main-nav" aria-label="メインメニュー">
@@ -22,49 +26,108 @@
             <a href="contact.html">お問い合わせ</a>
         </nav>
     </header>
-    <nav aria-label="パンくずリスト" class="breadcrumb"><ol>
-        <li><a href="index.html">トップ</a></li>
-        <li aria-current="page">アートポスター</li>
-    </ol></nav>
+
+    <nav aria-label="パンくずリスト" class="breadcrumb">
+        <ol>
+            <li><a href="index.html">トップ</a></li>
+            <li aria-current="page">アートポスター</li>
+        </ol>
+    </nav>
+
     <main id="main" class="room-main room-posters">
+
         <section class="room-hero">
             <p class="eyebrow">ROOM 03</p>
             <h1>アートポスター</h1>
             <p>1980年代から2020年代まで、各年代の映画を1本ずつ。ポスターはクリックで拡大できます。</p>
             <a class="back-top" href="index.html">TOPへ戻る</a>
         </section>
+
         <div class="gallery">
+
+            <!-- 1980年代：バック・トゥ・ザ・フューチャー -->
             <figure class="easel" style="--w:260px">
-                <button class="zoomable" type="button" aria-label="バック・トゥ・ザ・フューチャーのポスターを拡大する"><div class="poster" style="--bg:linear-gradient(#2b0a4d,#ff2e88 60%,#ffb347)"><div><small>Back to the Future</small><b>バック・トゥ・ザ・フューチャー</b></div><div class="poster-info">1985　ロバート・ゼメキス監督</div></div></button>
-                <div class="ledge"></div><div class="legs" aria-hidden="true"></div>
-                <figcaption class="plaque"><strong>1980年代</strong>バック・トゥ・ザ・フューチャー</figcaption>
+                <button class="zoomable" type="button" aria-label="バック・トゥ・ザ・フューチャーのポスターを拡大する">
+                    <div class="poster" style="background: url('images/back-to-the-future.jpg') center / 100% 100% no-repeat;"></div>
+                </button>
+                <div class="ledge"></div>
+                <div class="legs" aria-hidden="true"></div>
+                <figcaption class="plaque">
+                    <strong>1980年代</strong>
+                    バック・トゥ・ザ・フューチャー
+                    <span>1985年</span>
+                </figcaption>
             </figure>
+
+            <!-- 1990年代：タイタニック -->
             <figure class="easel" style="--w:290px">
-                <button class="zoomable" type="button" aria-label="タイタニックのポスターを拡大する"><div class="poster" style="--bg:linear-gradient(#0a1b3d,#1d4e89 70%,#d4af37)"><div><small>TITANIC</small><b>タイタニック</b></div><div class="poster-info">1997　ジェームズ・キャメロン監督</div></div></button>
-                <div class="ledge"></div><div class="legs" aria-hidden="true"></div>
-                <figcaption class="plaque"><strong>1990年代</strong>タイタニック</figcaption>
+                <button class="zoomable" type="button" aria-label="タイタニックのポスターを拡大する">
+                    <div class="poster" style="background: url('images/titanic-poster.jpg') center / 100% 100% no-repeat;"></div>
+                </button>
+                <div class="ledge"></div>
+                <div class="legs" aria-hidden="true"></div>
+                <figcaption class="plaque">
+                    <strong>1990年代</strong>
+                    タイタニック
+                    <span>1997年</span>
+                </figcaption>
             </figure>
+
+            <!-- 2000年代：千と千尋の神隠し -->
             <figure class="easel" style="--w:270px">
-                <button class="zoomable" type="button" aria-label="千と千尋の神隠しのポスターを拡大する"><div class="poster" style="--bg:linear-gradient(#a3201c,#e8743b 55%,#1f7a7a)"><div><small>Spirited Away</small><b>千と千尋の神隠し</b></div><div class="poster-info">2001　宮崎駿監督</div></div></button>
-                <div class="ledge"></div><div class="legs" aria-hidden="true"></div>
-                <figcaption class="plaque"><strong>2000年代</strong>千と千尋の神隠し</figcaption>
+                <button class="zoomable" type="button" aria-label="千と千尋の神隠しのポスターを拡大する">
+                    <div class="poster" style="background: url('images/spirited-away.jpg') center / 100% 100% no-repeat;"></div>
+                </button>
+                <div class="ledge"></div>
+                <div class="legs" aria-hidden="true"></div>
+                <figcaption class="plaque">
+                    <strong>2000年代</strong>
+                    千と千尋の神隠し
+                    <span>2001年</span>
+                </figcaption>
             </figure>
+
+            <!-- 2010年代：君の名は。 -->
             <figure class="easel" style="--w:280px">
-                <button class="zoomable" type="button" aria-label="君の名は。のポスターを拡大する"><div class="poster" style="--bg:linear-gradient(#1b2a6b,#6a5acd 50%,#ffb6a3)"><div><small>your name.</small><b>君の名は。</b></div><div class="poster-info">2016　新海誠監督</div></div></button>
-                <div class="ledge"></div><div class="legs" aria-hidden="true"></div>
-                <figcaption class="plaque"><strong>2010年代</strong>君の名は。</figcaption>
+                <button class="zoomable" type="button" aria-label="君の名は。のポスターを拡大する">
+                    <div class="poster" style="background: url('images/your-name.jpg') center / 100% 100% no-repeat;"></div>
+                </button>
+                <div class="ledge"></div>
+                <div class="legs" aria-hidden="true"></div>
+                <figcaption class="plaque">
+                    <strong>2010年代</strong>
+                    君の名は。
+                    <span>2016年</span>
+                </figcaption>
             </figure>
+
+            <!-- 2020年代：アベンジャーズ／ドゥームズデイ -->
             <figure class="easel" style="--w:300px">
-                <button class="zoomable" type="button" aria-label="エブリシング・エブリウェア・オール・アット・ワンスのポスターを拡大する"><div class="poster" style="--bg:conic-gradient(from 90deg,#ff2e97,#ffd23f,#00c2a8,#4b6bff,#ff2e97)"><div><small>Everything Everywhere All at Once</small><b>エブリシング・エブリウェア・オール・アット・ワンス</b></div><div class="poster-info">2022　ダニエル・クワン／ダニエル・シャイナート監督</div></div></button>
-                <div class="ledge"></div><div class="legs" aria-hidden="true"></div>
-                <figcaption class="plaque"><strong>2020年代</strong>エブリシング・エブリウェア・オール・アット・ワンス</figcaption>
+                <button class="zoomable" type="button" aria-label="アベンジャーズ／ドゥームズデイのポスターを拡大する">
+                    <div class="poster" style="background: url('images/avengers-doomsday.jpg') center / 100% 100% no-repeat;"></div>
+                </button>
+                <div class="ledge"></div>
+                <div class="legs" aria-hidden="true"></div>
+                <figcaption class="plaque">
+                    <strong>2020年代</strong>
+                    アベンジャーズ／ドゥームズデイ
+                    <span>2026年</span>
+                </figcaption>
             </figure>
+
         </div>
-        <p class="room-hero" style="font-size:12px;padding-top:50px">ポスターは作品の公式ポスターではなく、映画のイメージをもとにこのサイトで作ったオリジナルのデザインです。</p>
+
+        <p class="room-hero" style="font-size:12px;padding-top:50px">
+            ポスターは作品の公式ポスターではなく、映画のイメージをもとにこのサイトで作ったオリジナルのデザインです。
+        </p>
+
         <section class="next-room" aria-label="次の展示室">
             <p>次の展示室へ</p>
             <div class="door-area">
-                <div class="room-sign"><span>04</span><h3>デジタルアート</h3></div>
+                <div class="room-sign">
+                    <span>04</span>
+                    <h3>デジタルアート</h3>
+                </div>
                 <div class="door-darkness" aria-hidden="true"></div>
                 <a href="digital.html" class="door" aria-label="デジタルアートへ入る">
                     <div class="door-decoration" aria-hidden="true">✦</div>
@@ -73,14 +136,25 @@
                 </a>
             </div>
         </section>
+
     </main>
+
     <footer class="footer">
         <p>© 2026 Art Museum 404</p>
         <a href="index.html">TOPへ戻る</a>
-        <br><a href="contact.html">お問い合わせ</a>
+        <br>
+        <a href="contact.html">お問い合わせ</a>
     </footer>
-    <dialog id="viewer" aria-label="作品の拡大表示"><div id="viewer-body"></div><p id="viewer-cap"></p><button id="viewer-close" type="button">閉じる</button></dialog>
+
+    <dialog id="viewer" aria-label="作品の拡大表示">
+        <div id="viewer-body"></div>
+        <p id="viewer-cap"></p>
+        <button id="viewer-close" type="button">閉じる</button>
+    </dialog>
+
     <div class="page-transition" aria-hidden="true"></div>
+
     <script src="script.js"></script>
+
 </body>
 </html>
